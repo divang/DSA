@@ -4,6 +4,7 @@
  * A palindrome reads the same forward and backward.
  * Given a string of printable ASCII characters, ignore non-alphanumeric
  * characters and compare letters without considering case.
+ * Return true if the meaningful characters form a palindrome, otherwise false.
  *
  * Example:
  * Input: s = "A man, a plan, a canal: Panama"
@@ -62,7 +63,8 @@ public class TwoPointerPattern_ValidPalindrome {
      * Each pointer moves inward only; each character is processed O(1) times.
      *
      * Extra space: O(1).
-     * Only pointers and two characters are stored; no cleaned string is built.
+     * Only pointers and two characters are stored.
+     * No cleaned string is built.
      *
      * Manual equivalent of Character.isLetterOrDigit(ch) for ASCII input:
      *

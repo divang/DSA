@@ -2,7 +2,7 @@
  * Problem: Valid Anagram (LeetCode 242)
  *
  * Given two strings s and t containing only lowercase English letters,
- * return true if t is an anagram of s; otherwise, return false.
+ * return true if they are anagrams, otherwise false.
  * An anagram rearranges another word's letters with identical frequencies, 
  * e.g., "listen" and "silent".
  *

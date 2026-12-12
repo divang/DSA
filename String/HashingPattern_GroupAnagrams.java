@@ -15,10 +15,10 @@ import java.util.Map;
  * Example:
  * Input: strs = ["eat", "tea", "tan", "ate", "nat", "bat"]
  * Output: [["eat", "tea", "ate"], ["tan", "nat"], ["bat"]]
- * This implementation returns a map from sorted keys to their word groups.
+ * Return List<List<String>> to preserve structured groups.
  */
 public class HashingPattern_GroupAnagrams {
-    public static Map<String, List<String>> groupAnagrams(String[] strs) {
+    public static List<List<String>> groupAnagrams(String[] strs) {
         Map<String, List<String>> groups = new HashMap<>();
 
         for (String word : strs) {
@@ -33,7 +33,7 @@ public class HashingPattern_GroupAnagrams {
             groups.get(key).add(word);
         }
 
-        return groups;
+        return new ArrayList<>(groups.values());
     }
 
     public static void main(String[] args) {
@@ -55,7 +55,11 @@ public class HashingPattern_GroupAnagrams {
      *
      * Final map (key order may vary):
      * {aet=[eat, tea, ate], ant=[tan, nat], abt=[bat]}
+     * Return its groups: [[eat, tea, ate], [tan, nat], [bat]].
      * Only temporary characters are sorted; original words stay unchanged.
+     * Output groups reference the original immutable words.
+     * Do not use char[] as a HashMap key: Java arrays compare by identity.
+     * The internal String key compares sorted characters by content.
      *
      * Why not reuse isAnagram?
      * It compares only two words. Comparing each word with one representative
@@ -79,13 +83,13 @@ public class HashingPattern_GroupAnagrams {
      * Per-operation calculation (one execution, not the whole loop):
      * Operation                     Time                       Extra space
      * Create empty map              O(1)                       O(1)
-     * word.toCharArray()            O(k)                       O(k)
+     * word.toCharArray()           O(k)                       O(k)
      * Arrays.sort(characters)       O(k log(k)), for k >= 2    O(k)
      * new String(characters)        O(k)                       O(k)
      * groups.containsKey(key)       Expected O(k)              O(1)
      * groups.put(key, empty list)   Expected O(k)              O(1)
      * groups.get(key).add(word)     Expected O(k)              O(1)
-     * return groups                O(1)                        O(1)
+     * Copy map values to result    O(G), G = number of groups  O(G)
      *
      * String-key map operations include O(k) hashing/comparison.
      * put stores the existing key; add stores one reference, not a word copy.
