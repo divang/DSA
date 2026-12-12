@@ -27,7 +27,10 @@ public class SlidingWindowPattern_LongestSubstringWithoutRepeatingCharacters {
 
             while (window.contains(current)) {
                 window.remove(s.charAt(left));
-                left++;
+                left++; 
+                // "abcdec": remove a, b, c from the left; 
+                // keep "de", then add the new c.
+                // Window shrinking
             }
 
             window.add(current);
