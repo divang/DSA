@@ -43,8 +43,8 @@ public class BitwisePattern_BasicOperators {
         System.out.println("a >> 1 = " + (a >> 1)); // divide by 2
         System.out.println("a >>> 1 = " + (a >>> 1));
         System.out.println("-8 >> 1 (keep sign) = " + (-8 >> 1));
-        System.out.println("-8 >> 1 (fill zeros) = " + Integer.toBinaryString(-8 >> 1));
-        System.out.println("-8 >> 1 (fill zeros) Len = " + Integer.toBinaryString(-8 >> 1).length());
+        System.out.println("-8 >> 1 (keep sign) = " + Integer.toBinaryString(-8 >> 1));
+        System.out.println("-8 >> 1 (keep sign) Len = " + Integer.toBinaryString(-8 >> 1).length());
         System.out.println("-8 >>> 1 (fill zeros) = " + (-8 >>> 1));
         System.out.println("-8 >>> 1 (fill zeros) = " + Integer.toBinaryString(-8 >>> 1));
         System.out.println("-8 >>> 1 (fill zeros) Len = " + Integer.toBinaryString(-8 >>> 1).length());
