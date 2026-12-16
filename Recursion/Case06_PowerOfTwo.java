@@ -13,7 +13,12 @@ public class Case06_PowerOfTwo {
             return true;
         }
 
-        return n % 2 == 0 && isPowerOfTwoRecursive(n / 2);
+        if (n % 2 != 0) {
+            return false;
+        }
+
+        boolean smallerIsPowerOfTwo = isPowerOfTwoRecursive(n / 2);
+        return smallerIsPowerOfTwo;
     }
 
     public static void main(String[] args) {
