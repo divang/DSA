@@ -9,7 +9,7 @@
  * Input: nums = [-5, -1, 0, 3, 7, 12], target = 7
  * Output: 4
  */
-public class BinarySearchPattern_BinarySearch {
+public class Case01_BinarySearchPattern_BinarySearch {
     // Time: O(log n), Extra space: O(1).
     public static int search(int[] nums, int target) {
         int left = 0, right = nums.length - 1;

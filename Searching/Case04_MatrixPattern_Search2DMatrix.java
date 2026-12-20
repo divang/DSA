@@ -13,7 +13,7 @@
  *
  * Return false if the matrix has no elements.
  */
-public class MatrixPattern_Search2DMatrix {
+public class Case04_MatrixPattern_Search2DMatrix {
     // Time: O(log(rows * cols)), Extra space: O(1).
     /*
      * There are N = rows * cols elements. Each binary-search step discards

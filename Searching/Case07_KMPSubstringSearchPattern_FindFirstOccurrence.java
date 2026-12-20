@@ -8,26 +8,11 @@
  * Example:
  * Input: text = "abababc", pattern = "ababc"
  * Output: 2
+ *
+ * Improves Case06 (brute force, O(n * m)) by never moving the text index
+ * backward. Time: O(n + m). Extra space: O(m).
  */
-public class SubstringSearchPattern_FindFirstOccurrence {
-    // Time: O(n * m). Extra space: O(1).
-    public static int findFirstOccurrenceBasic(String text, String pattern) {
-        for (int start = 0; start <= text.length() - pattern.length(); start++) {
-            int matched = 0;
-
-            while (matched < pattern.length()
-                    && text.charAt(start + matched) == pattern.charAt(matched)) {
-                matched++;
-            }
-
-            if (matched == pattern.length()) {
-                return start;
-            }
-        }
-
-        return -1;
-    }
-
+public class Case07_KMPSubstringSearchPattern_FindFirstOccurrence {
     // Time: O(n + m). Extra space: O(m).
     public static int findFirstOccurrenceKMP(String text, String pattern) {
         if (pattern.isEmpty()) {
@@ -84,19 +69,10 @@ public class SubstringSearchPattern_FindFirstOccurrence {
     public static void main(String[] args) {
         String text = "abababc";
         String pattern = "ababc";
-        System.out.println(findFirstOccurrenceBasic(text, pattern));
         System.out.println(findFirstOccurrenceKMP(text, pattern));
     }
 
     /*
-     * Basic search: try each possible start and compare the pattern from scratch.
-     *
-     * Dry run: text = "abababc", pattern = "ababc".
-     * start   Result
-     * 0       Match "abab", then text 'a' != pattern 'c'.
-     * 1       First character 'b' != 'a'.
-     * 2       Match "ababc"; return 2.
-     *
      * KMP: reuse previous matches instead of comparing them again.
      * LPS means longest proper prefix that is also a suffix.
      * "Proper" excludes the whole substring itself.
@@ -120,9 +96,27 @@ public class SubstringSearchPattern_FindFirstOccurrence {
      * 4      4       2              c / a      Mismatch; prefix=lps[1]=0     [0,0,1,2,0]
      * 5      4       0              c / a      Mismatch; lps[4]=0; index=5   [0,0,1,2,0]
      *
-     * 
      * In match rows, store prefixLength in lps[index] before advancing index.
      * In step 4, index stays at 4: retry 'c' against the shorter prefix.
+     *
+     * Second LPS example, where a fallback keeps part of the match:
+     * pattern = "aabaaab"   (indices 0..6: a a b a a a b)
+     * Compared = pattern[index] / pattern[prefixLength].
+     *
+     * Step   index   prefixLength   Compared   Action                       LPS after
+     * 1      1       0              a / a      Match; prefix=1; index=2      [0,1,0,0,0,0,0]
+     * 2      2       1              b / a      Mismatch; prefix=lps[0]=0     [0,1,0,0,0,0,0]
+     * 3      2       0              b / a      Mismatch; lps[2]=0; index=3   [0,1,0,0,0,0,0]
+     * 4      3       0              a / a      Match; prefix=1; index=4      [0,1,0,1,0,0,0]
+     * 5      4       1              a / a      Match; prefix=2; index=5      [0,1,0,1,2,0,0]
+     * 6      5       2              a / b      Mismatch; prefix=lps[1]=1     [0,1,0,1,2,0,0]
+     * 7      5       1              a / a      Match; prefix=2; index=6      [0,1,0,1,2,2,0]
+     * 8      6       2              b / b      Match; prefix=3; index=7      [0,1,0,1,2,2,3]
+     *
+     * Step 6 is the key fallback. The current prefix "aa" cannot be extended
+     * by 'a' (it expected 'b'). Instead of restarting from 0, it falls back to
+     * lps[1] = 1: the shorter prefix "a" is still a suffix of "aabaa", so only
+     * one more comparison is needed.
      *
      * Final lookup table used by search:
      * Pattern index:  0  1  2  3  4
@@ -182,10 +176,6 @@ public class SubstringSearchPattern_FindFirstOccurrence {
      * Case, spaces, and punctuation are compared exactly.
      *
      * n = text length; m = pattern length.
-     * Basic: O(n * m) time for non-empty patterns, O(1) extra space.
-     * There are at most n candidate starts and m comparisons per start.
-     * Empty-pattern handling takes O(1).
-     *
      * KMP: O(n + m) time, O(m) extra space.
      * Build LPS in O(m); search in O(n).
      * The text pointer never moves backward. Pattern fallbacks undo earlier

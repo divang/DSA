@@ -12,7 +12,7 @@
  * Input: nums = [2, 4, 5, 6, 7, 1], target = 3
  * Output: -1
  */
-public class BinarySearchPattern_SearchInRotatedSortedArray {
+public class Case03_BinarySearchPattern_SearchInRotatedSortedArray {
     // Time: O(log n), Extra space: O(1).
     public static int search(int[] nums, int target) {
         int left = 0, right = nums.length - 1;
