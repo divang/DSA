@@ -7,7 +7,7 @@ import java.util.Deque;
  * Given nums and a window size k, return the maximum of each contiguous
  * window of size k, in left-to-right order. Require 1 <= k <= nums.length.
  */
-public class Case09_MonotonicDequePattern_SlidingWindowMaximum {
+public class Case07_MonotonicDequePattern_SlidingWindowMaximum {
     // Time: O(n). Extra space: O(k), excluding the result.
     public static int[] maxSlidingWindow(int[] nums, int k) {
         if (k < 1 || k > nums.length) {
