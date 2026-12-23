@@ -1,11 +1,24 @@
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.NoSuchElementException;
 
 /**
  * Problem: Implement Queue using Stacks (LeetCode 232).
  * Use only stack operations to implement FIFO push, pop, peek, and empty.
- * Push, pop, and peek take amortized O(1) time; moving elements costs O(n)
- * when the outgoing stack is empty. Storage is O(n).
+ *
+ * Algorithm:
+ * 1. Keep two stacks: incoming for new items and outgoing for items ready
+ *    to leave the queue.
+ * 2. On push, put the new item on incoming.
+ * 3. Before pop or peek, check outgoing. If it is empty, move all items
+ *    from incoming to outgoing. This reverses their order so the oldest
+ *    item is on top. If outgoing still has items, leave them in front.
+ * 4. For pop, remove the top of outgoing. For peek, read it without removing it.
+ * 5. The queue is empty only when both stacks are empty.
+ *
+ * Each item moves between stacks at most once, so push, pop, and peek
+ * take amortized O(1) time, even though one transfer can take O(n).
+ * Storage is O(n).
  */
 public class Case04_TwoStackPattern_ImplementQueue {
     private final Deque<Integer> incoming = new ArrayDeque<>();
@@ -22,7 +35,10 @@ public class Case04_TwoStackPattern_ImplementQueue {
 
     public int peek() {
         moveIfNeeded();
-        return outgoing.element();
+        if (outgoing.isEmpty()) {
+            throw new NoSuchElementException("The queue is empty.");
+        }
+        return outgoing.peek();
     }
 
     public boolean empty() {
@@ -51,7 +67,22 @@ public class Case04_TwoStackPattern_ImplementQueue {
 }
 
 /*
- * Dry run: Push 1 and 2. The first pop reverses [2, 1] into [1, 2]
- * (top first) and returns 1. Pushing 3 does not displace 2, which is still
- * on the outgoing stack. Only after 2 is removed can 3 be moved across.
+ * Dry run: Both stacks are shown top first.
+ * Action                         Incoming    Outgoing    Returns
+ * Start                          []          []          -
+ * push(1)                        [1]         []          -
+ * push(2)                        [2, 1]      []          -
+ * pop(): move 2 to outgoing      [1]         [2]         -
+ *        move 1 to outgoing      []          [1, 2]      -
+ *        pop from outgoing       []          [2]         1
+ * push(3)                        [3]         [2]         -
+ * peek()                         [3]         [2]         2
+ * pop()                          [3]         []          2
+ * pop(): move 3 to outgoing      []          [3]         -
+ *        pop from outgoing       []          []          3
+ * empty()                        []          []          true
+ *
+ * Moving the items reverses their order, putting the oldest item on top.
+ * Only move items when outgoing is empty; otherwise, newer items like 3
+ * would be placed ahead of older items like 2.
  */
