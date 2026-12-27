@@ -1,5 +1,5 @@
 /**
- * Problem: Given the root of a binary tree, return true if it is a valid
+ * Problem (LC 98): Given the root of a binary tree, return true if it is a valid
  * binary search tree: every value in a node's left subtree is smaller than
  * the node, and every value in its right subtree is larger.
  *
