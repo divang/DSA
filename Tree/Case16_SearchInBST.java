@@ -7,7 +7,8 @@
  * Algorithm: At each node, go left if the target is smaller or right if it
  * is larger. The BST ordering lets you skip the other subtree.
  *
- * Time: O(h), where h is the tree height. Extra space: O(1).
+ * Both versions take O(h) time, where h is the tree height.
+ * Extra space: O(1) for iteration and O(h) for the recursive call stack.
  */
 public class Case16_SearchInBST {
     public static TreeNode search(TreeNode root, int target) {
@@ -25,6 +26,16 @@ public class Case16_SearchInBST {
         return null;
     }
 
+    public static TreeNode searchRecursive(TreeNode root, int target) {
+        if (root == null || root.value == target) {
+            return root;
+        }
+        if (target < root.value) {
+            return searchRecursive(root.left, target);
+        }
+        return searchRecursive(root.right, target);
+    }
+
     public static void main(String[] args) {
         TreeNode root = new TreeNode(5);
         root.left = new TreeNode(3);
@@ -37,6 +48,12 @@ public class Case16_SearchInBST {
 
         TreeNode missing = search(root, 6);
         System.out.println("Search for 6: " + (missing == null ? "not found" : missing.value));
+
+        TreeNode recursiveFound = searchRecursive(root, 7);
+        System.out.println("Recursive search for 7: " + (recursiveFound == null ? "not found" : recursiveFound.value));
+
+        TreeNode recursiveMissing = searchRecursive(root, 6);
+        System.out.println("Recursive search for 6: " + (recursiveMissing == null ? "not found" : recursiveMissing.value));
     }
 }
 
@@ -58,7 +75,14 @@ public class Case16_SearchInBST {
  * 6 < 8, so go left to 7.
  * 6 < 7, but 7 has no left child. Return null.
  *
+ * Recursive dry run (each step is a call on the next subtree):
+ * - Target 7: 5 -> 8 -> 7. The match at 7 returns that node back through 8 and 5.
+ * - Target 6: 5 -> 8 -> 7 -> null. The empty subtree returns null back
+ *   through 7, 8, and 5.
+ *
  * Output:
  * Search for 7: 7
  * Search for 6: not found
+ * Recursive search for 7: 7
+ * Recursive search for 6: not found
  */

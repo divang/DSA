@@ -11,11 +11,15 @@
  * Time: O(n). Extra space: O(h) for recursion, where h is the tree height.
  */
 public class Case01_PreorderTraversal {
-    public static void traverse(TreeNode node) {
+    public static void traverse(TreeNode node) { // Current Node
         if (node == null) {
             return;
         }
+        // What execution is required, I have to do, finish first, then
+        // i will go left and right, then solve the sub problem
+
         System.out.print(node.value + " ");
+
         traverse(node.left);
         traverse(node.right);
     }

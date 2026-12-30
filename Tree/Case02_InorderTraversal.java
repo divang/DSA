@@ -15,9 +15,14 @@ public class Case02_InorderTraversal {
         if (node == null) {
             return;
         }
-        traverse(node.left);
-        System.out.print(node.value + " ");
-        traverse(node.right);
+        //BST
+        //.  5
+        // 1.  7
+        // print in sorted order
+        
+        traverse(node.left); // Left side - Subtask -> solve that
+        System.out.print(node.value + " "); // come back to current Node to solve
+        traverse(node.right); // Right side - 
     }
 
     public static void main(String[] args) {

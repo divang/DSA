@@ -22,6 +22,8 @@ public class Case09_ValidateBinarySearchTree {
         if (node == null) {
             return true;
         }
+        // Left < Root Node. Or Right > Root Node/Curent Node
+        
         if (node.value <= lower || node.value >= upper) {
             return false;
         }

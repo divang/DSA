@@ -21,13 +21,19 @@ public class Case04_LevelOrderTraversal {
             return;
         }
 
+        // Queue --> FIRST IN FIRST OUT
+        // Current Node
+        // put left Node in Queue
+        // put right Node in Queue
+
         Queue<TreeNode> queue = new ArrayDeque<>();
-        queue.add(root);
+        // FIFO
+        queue.add(root); // Very Root Node -> 
         while (!queue.isEmpty()) {
-            TreeNode node = queue.remove();
-            System.out.print(node.value + " ");
+            TreeNode node = queue.remove(); // Pop, Dequeue method
+            System.out.print(node.value + " "); // Execution -> print
             if (node.left != null) {
-                queue.add(node.left);
+                queue.add(node.left); // Adding Left Node in Queue 
             }
             if (node.right != null) {
                 queue.add(node.right);
@@ -36,7 +42,7 @@ public class Case04_LevelOrderTraversal {
     }
 
     public static void main(String[] args) {
-        TreeNode root = new TreeNode(1);
+        TreeNode root = new TreeNode(10);
         root.left = new TreeNode(2);
         root.right = new TreeNode(3);
         root.left.right = new TreeNode(4);

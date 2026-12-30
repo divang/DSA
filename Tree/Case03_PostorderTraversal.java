@@ -14,8 +14,10 @@ public class Case03_PostorderTraversal {
         if (node == null) {
             return;
         }
-        traverse(node.left);
+        // Solve my all children
+        traverse(node.left); 
         traverse(node.right);
+        //Then io will solve the corrent node
         System.out.print(node.value + " ");
     }
 

@@ -24,16 +24,17 @@ public class Case12_LowestCommonAncestor {
     }
 
     private static TreeNode findAncestor(TreeNode node, TreeNode first, TreeNode second) {
+        // node -> LCA?
         if (node == null || node == first || node == second) {
             return node;
-        }
+        } // If we find any one of those Node, then return....
 
         TreeNode leftResult = findAncestor(node.left, first, second);
         TreeNode rightResult = findAncestor(node.right, first, second);
         if (leftResult != null && rightResult != null) {
-            return node;
+            return node; // LCA
         }
-        return leftResult != null ? leftResult : rightResult;
+        return leftResult != null ? leftResult : rightResult; // Only One is match, so return thaT NODE
     }
 
     private static boolean contains(TreeNode node, TreeNode target) {
@@ -52,8 +53,8 @@ public class Case12_LowestCommonAncestor {
         root.left.right.left = new TreeNode(7);
         root.left.right.right = new TreeNode(4);
 
-        TreeNode ancestor = find(root, root.left, root.left.right.right);
-        System.out.println("Lowest common ancestor of 5 and 4: " + ancestor.value); // 5
+        TreeNode ancestor = find(root, root.left.left, root.left.right.right);
+        System.out.println("Lowest common ancestor of 6 and 4: " + ancestor.value); // 5
     }
 }
 
